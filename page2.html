@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" href="page2.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&display=swap" />
+    
+    <title>Education, Equality, and Empowerment</title>
+</head>
+
+<body>
+    <header class="navbar-container">
+        <nav class="navbar">
+            <div class="logo">
+                <img src="Logo.png" alt="Logo" class="logo-image">
+            </div>
+            
+            <div class="nav-links">
+                <a href="landing-section.html" class="nav-link" target="_blank">Home</a>
+                <a href="page2.html" class="nav-link" target="_blank">About Us</a>
+                <a href="Contact.html" class="nav-link" target="_blank">Services</a>
+                <a href="blog.html" class="nav-link" target="_blank">Blog</a>
+            </div>
+            
+            <div class="contact-button">
+                <a href="Contact.html" class="contact-link" target="_blank">
+                    Contact
+                    <img src="Component 1.svg" alt="Contact icon" class="contact-icon">
+                </a>
+            </div>
+            
+            <button class="mobile-menu-button" aria-label="Toggle menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </nav>
+    </header>
+    
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-button').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+            this.classList.toggle('active');
+        });
+    </script>
+
+<div class="aboutus_section">
+    <!-- Story Banner -->
+    <div class="aboutus_story_banner">
+        <div class="aboutus_story_dot"></div>
+        <div class="aboutus_story_text">Story</div>
+        <div class="aboutus_progress_bar">
+            <div class="aboutus_progress_fill"></div>
+        </div>
+    </div>
+
+    <!-- Journey Content -->
+    <div class="aboutus_journey_content">
+        <h2 class="aboutus_journey_title">Our Journey</h2>
+        <p class="aboutus_journey_description">
+            Surjya Sarvangin Vikas Prakalpa (SSVP) has grown from a small initiative into a dedicated force for social change 
+            in Pune. With a mission to uplift underprivileged communities, we focus on education, healthcare, and holistic 
+            development. Through innovative programs and grassroots efforts, SSVP continues to empower individuals, 
+            fostering self-reliance and a brighter future. Our commitment to dignity, inclusion, and sustainable impact 
+            drives us to remain a trusted support system for those in need.
+        </p>
+        <button class="aboutus_explore_button" id="aboutus_exploreBtn">Explore Our Services</button>
+    </div>
+
+    <!-- Image Gallery Section -->
+    <div class="aboutus_gallery_section">
+        <div class="aboutus_main_image">
+            <img src="Pic1.png" alt="SSVP Community Work" id="aboutus_mainImage">
+        </div>
+
+        <div class="aboutus_side_content">
+            <div class="aboutus_years_card">
+                <h3 class="aboutus_years_title">25+ Years</h3>
+                <p class="aboutus_years_description">
+                    With 25+ years of dedicated service, we at SSVP remain committed to empowering 
+                    communities through education, healthcare, and holistic development.
+                </p>
+            </div>
+
+            <div class="aboutus_video_card">
+                <img src="Pic2.png" alt="SSVP Video Thumbnail" id="aboutus_videoThumbnail">
+                <div class="aboutus_play_button" id="aboutus_playBtn">
+                    <svg class="aboutus_play_icon" viewBox="0 0 17 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16.8301 9.95066C16.8307 10.2053 16.7654 10.4558 16.6406 10.6777C16.5157 10.8997 16.3355 11.0855 16.1176 11.2172L2.61008 19.4803C2.38235 19.6198 2.12152 19.6959 1.85453 19.7009C1.58754 19.7058 1.32407 19.6394 1.09133 19.5085C0.860806 19.3796 0.668775 19.1916 0.534982 18.9639C0.401189 18.7362 0.330463 18.477 0.330078 18.2128V1.68848C0.330463 1.42437 0.401189 1.16513 0.534982 0.937417C0.668775 0.709706 0.860806 0.521741 1.09133 0.392851C1.32407 0.261927 1.58754 0.195508 1.85453 0.200453C2.12152 0.205397 2.38235 0.281525 2.61008 0.420976L16.1176 8.6841C16.3355 8.81579 16.5157 9.00165 16.6406 9.22359C16.7654 9.44554 16.8307 9.69601 16.8301 9.95066Z" fill="#E42F2C" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Elements
+    const exploreBtn = document.getElementById('aboutus_exploreBtn');
+    const playBtn = document.getElementById('aboutus_playBtn');
+    const mainImage = document.getElementById('aboutus_mainImage');
+    const videoThumbnail = document.getElementById('aboutus_videoThumbnail');
+
+    // Services popup simulation
+    exploreBtn.addEventListener('click', function() {
+        alert('Our Services: Education Programs, Healthcare Initiatives, Community Development, Skill Training');
+    });
+
+    // Video player simulation
+    playBtn.addEventListener('click', function() {
+        alert('Video would play here in a real implementation');
+        
+        // Simple animation to show interaction
+        this.style.transform = 'translate(-50%, -50%) scale(0.9)';
+        setTimeout(() => {
+            this.style.transform = 'translate(-50%, -50%) scale(1)';
+        }, 200);
+    });
+
+    // Simple hover effects for images
+    mainImage.addEventListener('mouseover', function() {
+        this.style.opacity = '0.9';
+    });
+    
+    mainImage.addEventListener('mouseout', function() {
+        this.style.opacity = '1';
+    });
+    
+    videoThumbnail.addEventListener('mouseover', function() {
+        this.style.opacity = '0.9';
+    });
+    
+    videoThumbnail.addEventListener('mouseout', function() {
+        this.style.opacity = '1';
+    });
+
+    // Progressive loading simulation
+    window.addEventListener('load', function() {
+        // Simulate content loading with a slight delay
+        setTimeout(() => {
+            document.querySelector('.aboutus_journey_content').style.opacity = '1';
+        }, 200);
+        
+        setTimeout(() => {
+            document.querySelector('.aboutus_gallery_section').style.opacity = '1';
+        }, 400);
+    });
+
+    // Initialize with opacity 0 for animation
+    document.querySelector('.aboutus_journey_content').style.opacity = '0';
+    document.querySelector('.aboutus_gallery_section').style.opacity = '0';
+    document.querySelector('.aboutus_journey_content').style.transition = 'opacity 0.5s ease';
+    document.querySelector('.aboutus_gallery_section').style.transition = 'opacity 0.5s ease';
+</script>
+
+<div class="team-header">
+    <h1>Meet Team</h1>
+    <p>Our team is a talented and expert person in their field</p>
+</div>
+
+<div class="team-grid">
+    <!-- Team member cards will be populated by JavaScript -->
+</div>
+
+<script>
+    // Team members data
+    const teamMembers = [
+        {
+            name: "Dr. Emily Claire",
+            specialty: "Pediatrician",
+            image: "/api/placeholder/300/400"
+        },
+        {
+            name: "Dr. John Doe",
+            specialty: "Pediatrician",
+            image: "/api/placeholder/300/400"
+        },
+        {
+            name: "Dr. Ema Watson",
+            specialty: "Dermatologist",
+            image: "/api/placeholder/300/400"
+        },
+        {
+            name: "Dr. Rose J",
+            specialty: "General Practitioner",
+            image: "/api/placeholder/300/400"
+        },
+        {
+            name: "Dr. Diana S",
+            specialty: "General Dentist",
+            image: "/api/placeholder/300/400"
+        },
+        {
+            name: "Dr. Rayesh M",
+            specialty: "Orthopedic",
+            image: "/api/placeholder/300/400"
+        },
+        {
+            name: "Dr. Damian E",
+            specialty: "Anesthesiologist",
+            image: "/api/placeholder/300/400"
+        },
+        {
+            name: "Dr. Jeanete",
+            specialty: "General Dentist",
+            image: "/api/placeholder/300/400"
+        }
+    ];
+
+    // Function to create team member cards
+    function createTeamGrid() {
+        const teamGrid = document.querySelector('.team-grid');
+        
+        teamMembers.forEach(member => {
+            // Create team member card
+            const teamMemberEl = document.createElement('div');
+            teamMemberEl.className = 'team-member';
+            
+            // Create image
+            const teamImg = document.createElement('img');
+            teamImg.src = member.image;
+            teamImg.alt = member.name;
+            teamImg.className = 'team-image';
+            
+            // Create overlay with info
+            const teamOverlay = document.createElement('div');
+            teamOverlay.className = 'team-overlay';
+            
+            const teamName = document.createElement('h3');
+            teamName.textContent = member.name;
+            teamName.className = 'team-name';
+            
+            const teamSpecialty = document.createElement('p');
+            teamSpecialty.textContent = member.specialty;
+            teamSpecialty.className = 'team-specialty';
+            
+            // Assemble the card
+            teamOverlay.appendChild(teamName);
+            teamOverlay.appendChild(teamSpecialty);
+            
+            teamMemberEl.appendChild(teamImg);
+            teamMemberEl.appendChild(teamOverlay);
+            
+            // Add to the grid
+            teamGrid.appendChild(teamMemberEl);
+        });
+    }
+    
+    // Initialize when DOM is loaded
+    document.addEventListener('DOMContentLoaded', createTeamGrid);
+    
+    // Check for mobile view and apply specific mobile styles
+    function checkMobileView() {
+        if (window.innerWidth <= 600) {
+            // Force grid to be 1 column for mobile
+            const teamGrid = document.querySelector('.team-grid');
+            teamGrid.style.gridTemplateColumns = '1fr';
+            
+            // Add more spacing between cards for mobile
+            const teamMembers = document.querySelectorAll('.team-member');
+            teamMembers.forEach(member => {
+                member.style.marginBottom = '30px';
+            });
+        }
+    }
+    
+    // Run on load and when window resizes
+    window.addEventListener('load', checkMobileView);
+    window.addEventListener('resize', checkMobileView);
+    
+    // Optional: Add hover effect with JavaScript
+    document.addEventListener('DOMContentLoaded', () => {
+        const teamMembers = document.querySelectorAll('.team-member');
+        
+        teamMembers.forEach(member => {
+            member.addEventListener('mouseenter', () => {
+                const teamOverlay = member.querySelector('.team-overlay');
+                teamOverlay.style.height = '30%';
+                teamOverlay.style.transition = 'height 0.3s ease';
+            });
+            
+            member.addEventListener('mouseleave', () => {
+                const teamOverlay = member.querySelector('.team-overlay');
+                teamOverlay.style.height = 'auto';
+            });
+        });
+    });
+</script>
+
+
+
+   
+
+<div class="faq-section-faq">
+    <!-- Left panel with title and description -->
+    <div class="faq-header-faq">
+        <h2 class="faq-title-faq">FAQs</h2>
+        <p class="faq-description-faq">
+            Explore our FAQ section to find answers to<br>
+            common questions about our services,<br>
+            appointments, and policies.
+        </p>
+    </div>
+
+    <!-- Right panel with accordion items -->
+    <div class="faq-content-faq">
+        <div class="faq-items-faq">
+            <!-- FAQ Item 1 -->
+            <div class="faq-item-faq">
+                <div class="faq-question-faq">
+                    <div class="question-text-faq">What is Surjya Sarvangin Vikas Prakalpa (SSVP)?</div>
+                    <div class="toggle-btn-faq"></div>
+                </div>
+                <div class="faq-answer-faq">
+                    <div class="answer-text-faq">
+                        Surjya Sarvangin Vikas Prakalpa (SSVP) is a comprehensive development initiative focused on holistic community development. It aims to improve the quality of life for underserved communities through various educational, healthcare, and sustainable livelihood programs.
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Item 2 -->
+            <div class="faq-item-faq">
+                <div class="faq-question-faq">
+                    <div class="question-text-faq">How long has SSVP been active?</div>
+                    <div class="toggle-btn-faq"></div>
+                </div>
+                <div class="faq-answer-faq">
+                    <div class="answer-text-faq">
+                        SSVP has been actively working in community development since 2010, with over a decade of experience in implementing various socio-economic development projects across multiple regions.
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Item 3 -->
+            <div class="faq-item-faq">
+                <div class="faq-question-faq">
+                    <div class="question-text-faq">What are the main focus areas of SSVP?</div>
+                    <div class="toggle-btn-faq"></div>
+                </div>
+                <div class="faq-answer-faq">
+                    <div class="answer-text-faq">
+                        SSVP focuses on several key areas including education, healthcare, skill development, women's empowerment, sustainable agriculture, and environmental conservation. These integrated approaches aim to create self-reliant and thriving communities.
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Item 4 -->
+            <div class="faq-item-faq">
+                <div class="faq-question-faq">
+                    <div class="question-text-faq">How can I volunteer with SSVP?</div>
+                    <div class="toggle-btn-faq"></div>
+                </div>
+                <div class="faq-answer-faq">
+                    <div class="answer-text-faq">
+                        You can volunteer with SSVP by filling out the volunteer application form on our website or contacting our volunteer coordinator directly. We offer various opportunities based on your skills, interests, and the amount of time you can commit.
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Item 5 -->
+            <div class="faq-item-faq">
+                <div class="faq-question-faq">
+                    <div class="question-text-faq">Can I donate to support SSVP's initiatives?</div>
+                    <div class="toggle-btn-faq"></div>
+                </div>
+                <div class="faq-answer-faq">
+                    <div class="answer-text-faq">
+                        Yes, you can donate to support SSVP's initiatives through our secure online donation portal, bank transfer, or by sending a check to our office. All donations are tax-deductible, and we provide complete transparency about how your contribution is utilized.
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Item 6 -->
+            <div class="faq-item-faq">
+                <div class="faq-question-faq">
+                    <div class="question-text-faq">How does SSVP ensure transparency in fund utilization?</div>
+                    <div class="toggle-btn-faq"></div>
+                </div>
+                <div class="faq-answer-faq">
+                    <div class="answer-text-faq">
+                        SSVP ensures transparency through regular financial audits, publishing annual reports, maintaining detailed project documentation, and providing donors with updates on how their funds are being utilized. We also have a dedicated transparency portal on our website where all financial information is publicly available.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Get all FAQ items
+    const faqItems = document.querySelectorAll('.faq-item-faq');
+    
+    // Add click event listeners to each question
+    faqItems.forEach(item => {
+        const question = item.querySelector('.faq-question-faq');
+        
+        question.addEventListener('click', () => {
+            // Check if this item is already active
+            const isActive = item.classList.contains('active');
+            
+            // Close all items first
+            faqItems.forEach(faqItem => {
+                faqItem.classList.remove('active');
+            });
+            
+            // If clicked item wasn't active, make it active
+            if (!isActive) {
+                item.classList.add('active');
+            }
+        });
+    });
+</script>
+
+<div class="footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img class="logo" src="logo.png" alt="Logo" />
+          <div class="tagline">Nurturing Potential, Transforming Lives</div>
+        </div>
+        <div class="contact-section">
+          <div class="contact-block">
+            <div class="heading">EMAIL ADDRESS</div>
+            <a href="mailto:info@surajyaprakalp.org" class="contact-link">info@surajyaprakalp.org</a>
+          </div>
+          <div class="contact-block">
+            <div class="heading">PHONE NUMBER</div>
+            <a href="tel:+919371060667" class="contact-link">(+91) 9371060667</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="footer-middle">
+        <div class="hours-section">
+          <div class="hours-title">Office Hours</div>
+          <div>
+            <div class="hours-text">Weekdays: 09:00 - 18:00</div>
+            <div class="hours-text">Weekend: 09:00 - 15:00</div>
+          </div>
+        </div>
+
+        <div class="vertical-divider"></div>
+
+        <div class="footer-links">
+          <div class="links-column">
+            <div class="heading">SITEMAP</div>
+            <a href="landing-section.html" class="footer-link">Home</a>
+            <a href="page2.html" class="footer-link">About Us</a>
+            <a href="Contact.html" class="footer-link">Service</a>
+            <a href="blog.html" class="footer-link">Blog</a>
+            <a href="Contact.html" class="footer-link">Contact</a>
+          </div>
+          <div class="links-column">
+            <div class="heading">COMPANY</div>
+            <a href="#" class="footer-link">Privacy Policy</a>
+            <a href="#" class="footer-link">Terms &amp; Condition</a>
+            <a href="#" class="footer-link">404</a>
+          </div>
+          <div class="links-column">
+            <div class="heading">SOCIAL MEDIA</div>
+            <a href="#" class="footer-link">Twitter</a>
+            <a href="#" class="footer-link">Instagram</a>
+            <a href="#" class="footer-link">Linkedin</a>
+            <a href="#" class="footer-link">Facebook</a>
+          </div>
+        </div>
+        <button class="mobile-menu-btn">Menu ☰</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="footer-bottom">
+        <div>Copyright © surajyaprakalp <span id="current-year">2025</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Update copyright year dynamically
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // Mobile menu toggle functionality
+    document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+      const linksContainer = document.querySelector('.footer-links');
+      linksContainer.classList.toggle('show');
+      
+      if (linksContainer.classList.contains('show')) {
+        this.textContent = 'Close ✕';
+      } else {
+        this.textContent = 'Menu ☰';
+      }
+    });
+
+    // Add tracking to navigation links (analytics simulation)
+    const navLinks = document.querySelectorAll('.footer-link');
+    navLinks.forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const linkText = this.textContent;
+        console.log(`Navigation to: ${linkText}`);
+        
+        // Simulate page navigation with delay
+        setTimeout(() => {
+          alert(`Navigating to ${linkText} page`);
+          // In real implementation: window.location.href = this.href;
+        }, 500);
+      });
+    });
+
+    // Make footer responsive to window resize
+    window.addEventListener('resize', function() {
+      const footer = document.querySelector('.footer');
+      const width = window.innerWidth;
+      
+      if (width <= 768) {
+        // Mobile view adjustments
+        footer.style.padding = '30px 20px';
+      } else {
+        // Desktop view
+        footer.style.padding = '48px 80px';
+      }
+    });
+
+    // Initialize responsive behavior on load
+    window.dispatchEvent(new Event('resize'));
+  </script>

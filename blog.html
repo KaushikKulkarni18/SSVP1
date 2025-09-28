@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog Cards</title>
+  <link rel="stylesheet" href="blog.css">
+  
+    
+    
+</head>
+<body>
+  <header class="navbar-container">
+    <nav class="navbar">
+        <div class="logo">
+            <img src="Logo.png" alt="Logo" class="logo-image">
+        </div>
+        
+        <div class="nav-links">
+            <a href="landing-section.html" class="nav-link" target="_blank">Home</a>
+            <a href="page2.html" class="nav-link" target="_blank">About Us</a>
+            <a href="Contact.html" class="nav-link" target="_blank">Services</a>
+            <a href="blog.html" class="nav-link" target="_blank">Blog</a>
+        </div>
+        
+        <div class="contact-button">
+            <a href="Contact.html" class="contact-link" target="_blank">
+                Contact
+                <img src="Component 1.svg" alt="Contact icon" class="contact-icon">
+            </a>
+        </div>
+        
+        <button class="mobile-menu-button" aria-label="Toggle menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+    </nav>
+</header>
+
+<script>
+    // Mobile menu toggle
+    document.querySelector('.mobile-menu-button').addEventListener('click', function() {
+        document.querySelector('.nav-links').classList.toggle('active');
+        this.classList.toggle('active');
+    });
+</script>
+  <div class="blog-header">
+    <div class="content-column">
+      <div class="blog-label">
+        <div class="label-container">
+          <div class="red-dot"></div>
+          <div class="blog-text">Blog</div>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill"></div>
+        </div>
+      </div>
+      
+      <h2 class="heading">Explore Our Latest Articles</h2>
+      
+      <p class="description">
+        Stay connected with inspiring stories, community updates, and impactful insights 
+        through our blog—highlighting our journey towards social change and empowerment
+      </p>
+    </div>
+    
+    <div class="scroll-button" id="scrollToCards">
+      <span class="button-text">Scroll To Explore</span>
+      <svg class="arrow-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M7 17L17 7" stroke="#0E120F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M7 7H17V17" stroke="#0E120F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </div>
+  </div>
+
+  <div class="search-bar">
+    <input type="text" id="searchInput" class="search-input" placeholder="Search articles...">
+  </div>
+
+  <div class="cards-container" id="cardsContainer">
+    <!-- Cards will be inserted here by JavaScript -->
+  </div>
+
+  <script>
+    // Blog data with proper dates
+    const blogPosts = [
+      {
+        image: "Childrens day program.jpg",
+        date: "Nov 14, 2024",
+        title: "Children's Day Celebration with Joy and Hope",
+        description: "At SSVP, our Children's Day program was a heartfelt initiative to create happy memories, boost confidence, and nurture the dreams of the children we serve.",
+        link: "insideblog.html"
+      },
+      {
+        image: "Science Demonstration.jpg",
+        date: "Feb 28, 2025",
+        title: "Science Day Exhibition",
+        description: "Our annual Science Day Exhibition showcased innovative projects and experiments from students, inspiring curiosity and scientific thinking.",
+        link: "#"
+      },
+      {
+        image: "trip.jpg",
+        date: "Apr 15, 2024",
+        title: "Monsoon Trip to Sigiriya Fort",
+        description: "An educational expedition to the historic Sigiriya Fort, combining cultural heritage with hands-on learning experiences for our students.",
+        link: "#"
+      },
+      {
+        image: "BPT Training Class.jpg",
+        date: "Sep 3, 2024",
+        title: "SSVP's 3-Month Women's Sewing Training Program",
+        description: "A 3-month sewing class training program for women in underserved communities—equipping them with practical skills, confidence, and a path toward financial independence.",
+        link: "#"
+      },
+      {
+        image: "karykarta.jpg",
+        date: "Mar 25, 2025",
+        title: "Celebrating 25 Years of Impact: SSVP's Vandipalayam Day!",
+        description: "Marking a quarter-century of community service and transformation in Vandipalayam with a day of celebration, reflection, and renewed commitment.",
+        link: "#"
+      },
+      {
+        image: "surajya2.jpg",
+        date: "Aug 12, 2024",
+        title: "Community Health Workshop Series",
+        description: "Our monthly health workshops bring essential medical knowledge and preventive care practices to community members, empowering them to take charge of their wellbeing.",
+        link: "#"
+      }
+    ];
+
+    // Create card elements
+    function createCards() {
+      const cardsContainer = document.getElementById('cardsContainer');
+      
+      blogPosts.forEach(post => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        
+        card.innerHTML = `
+          <div class="card-image-container">
+            <img class="card-image" src="${post.image}" alt="${post.title}">
+          </div>
+          <div class="card-content">
+            <div class="date-container">
+              <svg class="date-icon" viewBox="0 0 18 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M16.5 2.39H14.25V1.64C14.25 1.44 14.17 1.25 14.03 1.11C13.89 0.97 13.7 0.89 13.5 0.89C13.3 0.89 13.11 0.97 12.97 1.11C12.83 1.25 12.75 1.44 12.75 1.64V2.39H5.25V1.64C5.25 1.44 5.17 1.25 5.03 1.11C4.89 0.97 4.7 0.89 4.5 0.89C4.3 0.89 4.11 0.97 3.97 1.11C3.83 1.25 3.75 1.44 3.75 1.64V2.39H1.5C1.1 2.39 0.72 2.55 0.44 2.83C0.16 3.11 0 3.49 0 3.89V18.89C0 19.29 0.16 19.67 0.44 19.95C0.72 20.23 1.1 20.39 1.5 20.39H16.5C16.9 20.39 17.28 20.23 17.56 19.95C17.84 19.67 18 19.29 18 18.89V3.89C18 3.49 17.84 3.11 17.56 2.83C17.28 2.55 16.9 2.39 16.5 2.39ZM1.5 6.89V3.89H3.75V4.64C3.75 4.84 3.83 5.03 3.97 5.17C4.11 5.31 4.3 5.39 4.5 5.39C4.7 5.39 4.89 5.31 5.03 5.17C5.17 5.03 5.25 4.84 5.25 4.64V3.89H12.75V4.64C12.75 4.84 12.83 5.03 12.97 5.17C13.11 5.31 13.3 5.39 13.5 5.39C13.7 5.39 13.89 5.31 14.03 5.17C14.17 5.03 14.25 4.84 14.25 4.64V3.89H16.5V6.89H1.5Z" fill="#E42F2C"/>
+              </svg>
+              <span class="date">${post.date}</span>
+            </div>
+            <h3 class="card-title">${post.title}</h3>
+            <p class="card-description">${post.description}</p>
+            <a class="card-link" href="${post.link}">
+              Read Full Post
+              <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M7 7H17V17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+        `;
+        
+        cardsContainer.appendChild(card);
+      });
+    }
+
+    // Initialize card interactions and scroll functionality
+    function initializeInteractions() {
+      // Make entire card clickable
+      document.querySelectorAll('.card').forEach(card => {
+        card.addEventListener('click', function(e) {
+          // If not clicking on the link itself
+          if (!e.target.closest('.card-link')) {
+            const link = this.querySelector('.card-link');
+            if (link) {
+              e.preventDefault();
+              link.click();
+            }
+          }
+        });
+      });
+
+      // Scroll button functionality
+      document.getElementById('scrollToCards').addEventListener('click', function() {
+        const cardsSection = document.getElementById('cardsContainer');
+        const yOffset = -20; 
+        const y = cardsSection.getBoundingClientRect().top + window.pageYOffset + yOffset;
+        
+        window.scrollTo({
+          top: y,
+          behavior: 'smooth'
+        });
+      });
+
+      // Add search functionality
+      document.getElementById('searchInput').addEventListener('input', function(e) {
+        const searchText = e.target.value.toLowerCase();
+        
+        document.querySelectorAll('.card').forEach(card => {
+          const title = card.querySelector('.card-title').textContent.toLowerCase();
+          const description = card.querySelector('.card-description').textContent.toLowerCase();
+          const date = card.querySelector('.date').textContent.toLowerCase();
+          
+          if (title.includes(searchText) || description.includes(searchText) || date.includes(searchText)) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    }
+
+    // Initialize everything when DOM is loaded
+    document.addEventListener('DOMContentLoaded', () => {
+      createCards();
+      initializeInteractions();
+      
+      // Add responsive behavior for progress bar
+      window.addEventListener('scroll', function() {
+        const scrollPosition = window.scrollY;
+        const documentHeight = document.body.scrollHeight - window.innerHeight;
+        const scrollPercentage = (scrollPosition / documentHeight) * 100;
+        
+        document.querySelector('.progress-fill').style.width = `${scrollPercentage}%`;
+      });
+    });
+  </script>
+<div class="footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img class="logo" src="logo.png" alt="Logo" />
+          <div class="tagline">Nurturing Potential, Transforming Lives</div>
+        </div>
+        <div class="contact-section">
+          <div class="contact-block">
+            <div class="heading">EMAIL ADDRESS</div>
+            <a href="mailto:info@surajyaprakalp.org" class="contact-link">info@surajyaprakalp.org</a>
+          </div>
+          <div class="contact-block">
+            <div class="heading">PHONE NUMBER</div>
+            <a href="tel:+919371060667" class="contact-link">(+91) 9371060667</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="footer-middle">
+        <div class="hours-section">
+          <div class="hours-title">Office Hours</div>
+          <div>
+            <div class="hours-text">Weekdays: 09:00 - 18:00</div>
+            <div class="hours-text">Weekend: 09:00 - 15:00</div>
+          </div>
+        </div>
+
+        <div class="vertical-divider"></div>
+
+        <div class="footer-links">
+          <div class="links-column">
+            <div class="heading">SITEMAP</div>
+            <a href="landing-section.html" class="footer-link">Home</a>
+            <a href="page2.html" class="footer-link">About Us</a>
+            <a href="Contact.html" class="footer-link">Service</a>
+            <a href="blog.html" class="footer-link">Blog</a>
+            <a href="Contact.html" class="footer-link">Contact</a>
+          </div>
+          <div class="links-column">
+            <div class="heading">COMPANY</div>
+            <a href="#" class="footer-link">Privacy Policy</a>
+            <a href="#" class="footer-link">Terms &amp; Condition</a>
+            <a href="#" class="footer-link">404</a>
+          </div>
+          <div class="links-column">
+            <div class="heading">SOCIAL MEDIA</div>
+            <a href="#" class="footer-link">Twitter</a>
+            <a href="#" class="footer-link">Instagram</a>
+            <a href="#" class="footer-link">Linkedin</a>
+            <a href="#" class="footer-link">Facebook</a>
+          </div>
+        </div>
+        <button class="mobile-menu-btn">Menu ☰</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="footer-bottom">
+        <div>Copyright © surajyaprakalp <span id="current-year">2025</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Update copyright year dynamically
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // Mobile menu toggle functionality
+    document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+      const linksContainer = document.querySelector('.footer-links');
+      linksContainer.classList.toggle('show');
+      
+      if (linksContainer.classList.contains('show')) {
+        this.textContent = 'Close ✕';
+      } else {
+        this.textContent = 'Menu ☰';
+      }
+    });
+
+    // Add tracking to navigation links (analytics simulation)
+    const navLinks = document.querySelectorAll('.footer-link');
+    navLinks.forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const linkText = this.textContent;
+        console.log(`Navigation to: ${linkText}`);
+        
+        // Simulate page navigation with delay
+        setTimeout(() => {
+          alert(`Navigating to ${linkText} page`);
+          // In real implementation: window.location.href = this.href;
+        }, 500);
+      });
+    });
+
+    // Make footer responsive to window resize
+    window.addEventListener('resize', function() {
+      const footer = document.querySelector('.footer');
+      const width = window.innerWidth;
+      
+      if (width <= 768) {
+        // Mobile view adjustments
+        footer.style.padding = '30px 20px';
+      } else {
+        // Desktop view
+        footer.style.padding = '48px 80px';
+      }
+    });
+
+    // Initialize responsive behavior on load
+    window.dispatchEvent(new Event('resize'));
+  </script>
